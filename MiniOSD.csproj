@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\MiniOSD.ico</ApplicationIcon>
+    <AssemblyName>MiniOSD</AssemblyName>
+    <RootNamespace>MiniOSD</RootNamespace>
+    <Version>1.3.0</Version>
+    <Product>MiniOSD</Product>
+    <Description>Lightweight, standalone performance overlay for Windows 10/11</Description>
+    <Copyright>Copyright (c) 2026 MiniOSD Contributors (MIT)</Copyright>
+    <DefaultItemExcludes>$(DefaultItemExcludes);publish/**;dist/**;Installer/**;licenses/**;.github/**;tests/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Drawing" />
+    <Using Remove="System.Windows.Forms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\MiniOSD.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(EmbedInstallerPayload)' == 'true'">
+    <EmbeddedResource Include="publish\PresentMon.exe" LogicalName="MiniOSD.InstallerPayload.PresentMon.exe" />
+    <EmbeddedResource Include="Installer\CZYTAJ_TO.txt" LogicalName="MiniOSD.InstallerPayload.CZYTAJ_TO.txt" />
+    <EmbeddedResource Include="THIRD-PARTY-NOTICES.md" LogicalName="MiniOSD.InstallerPayload.THIRD-PARTY-NOTICES.md" />
+    <EmbeddedResource Include="LICENSE" LogicalName="MiniOSD.InstallerPayload.LICENSE" />
+    <EmbeddedResource Include="licenses\DotNet-MIT.txt" LogicalName="MiniOSD.InstallerPayload.DotNet-MIT.txt" />
+    <EmbeddedResource Include="licenses\HidSharp-Apache-2.0.txt" LogicalName="MiniOSD.InstallerPayload.HidSharp-Apache-2.0.txt" />
+    <EmbeddedResource Include="licenses\MPL-2.0.txt" LogicalName="MiniOSD.InstallerPayload.MPL-2.0.txt" />
+    <EmbeddedResource Include="licenses\PresentMon-MIT.txt" LogicalName="MiniOSD.InstallerPayload.PresentMon-MIT.txt" />
+    <EmbeddedResource Include="licenses\GPL-2.0.txt" LogicalName="MiniOSD.InstallerPayload.GPL-2.0.txt" />
+    <EmbeddedResource Include="Installer\deps\PawnIO_setup.exe" LogicalName="MiniOSD.InstallerPayload.PawnIO_setup.exe" />
+  </ItemGroup>
+
+</Project>

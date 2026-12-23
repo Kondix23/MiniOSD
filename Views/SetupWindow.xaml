@@ -1,0 +1,472 @@
+<Window x:Class="MiniOSD.Views.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MiniOSD Setup"
+        Width="600"
+        SizeToContent="Height"
+        ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BgPrimaryBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="Segoe UI Variable Text, Segoe UI, Yu Gothic UI, Microsoft YaHei UI"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True">
+    <Window.Resources>
+        <!-- Rounded Mint ProgressBar matching iOS style -->
+        <Style x:Key="SetupProgressBarStyle" TargetType="ProgressBar">
+            <Setter Property="Height" Value="8" />
+            <Setter Property="Background" Value="{DynamicResource SliderTrackBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Grid x:Name="PART_Track" ClipToBounds="True">
+                            <Border CornerRadius="4"
+                                    Background="{TemplateBinding Background}" />
+                            <Border x:Name="PART_Indicator"
+                                    HorizontalAlignment="Left"
+                                    CornerRadius="4"
+                                    Background="{TemplateBinding Foreground}" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SectionLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+            <Setter Property="Margin" Value="4,0,0,6" />
+        </Style>
+
+        <Style x:Key="CardBorderStyle" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource BgCardBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Padding" Value="14,10" />
+            <Setter Property="Effect" Value="{StaticResource CardShadowEffect}" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="22,18,22,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Image x:Name="AppLogoImage"
+                   Grid.Column="0"
+                   Width="44"
+                   Height="44"
+                   VerticalAlignment="Center"
+                   RenderOptions.BitmapScalingMode="HighQuality" />
+
+            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                <TextBlock x:Name="HeaderTitleText"
+                           FontSize="20"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock x:Name="HeaderVersionText"
+                           FontSize="11.5"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="0,1,0,0" />
+            </StackPanel>
+
+            <!-- Compact Sun / Moon theme toggle -->
+            <Border x:Name="ThemeToggleCapsule"
+                    Grid.Column="3"
+                    Background="{DynamicResource BgInputBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="13"
+                    Padding="2"
+                    VerticalAlignment="Center"
+                    MouseRightButtonUp="ThemeToggleCapsule_MouseRightButtonUp">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="ThemeSunButton"
+                            Width="24"
+                            Height="20"
+                            Cursor="Hand"
+                            Click="ThemeSunButton_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        CornerRadius="10">
+                                    <Path Data="M 6,3 A 3,3 0 1 0 6,9 A 3,3 0 1 0 6,3 M 6,0.5 L 6,1.8 M 6,10.2 L 6,11.5 M 0.5,6 L 1.8,6 M 10.2,6 L 11.5,6 M 2.1,2.1 L 3.0,3.0 M 9.0,9.0 L 9.9,9.9 M 9.9,2.1 L 9.0,3.0 M 3.0,9.0 L 2.1,9.9"
+                                          Stroke="{TemplateBinding Foreground}"
+                                          StrokeThickness="1.25"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"
+                                          Width="12"
+                                          Height="12"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    <Button x:Name="ThemeMoonButton"
+                            Width="24"
+                            Height="20"
+                            Cursor="Hand"
+                            Margin="1,0,0,0"
+                            Click="ThemeMoonButton_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        CornerRadius="10">
+                                    <Path Data="M 9.6,7.4 A 4.3,4.3 0 1 1 4.6,2.4 A 3.4,3.4 0 0 0 9.6,7.4 Z"
+                                          Stroke="{TemplateBinding Foreground}"
+                                          StrokeThickness="1.25"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"
+                                          StrokeLineJoin="Round"
+                                          Width="12"
+                                          Height="12"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Page 1: Ready / Intro -->
+        <StackPanel x:Name="IntroPanel" Grid.Row="1">
+            <TextBlock x:Name="IntroTaglineText"
+                       FontSize="12.5"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       TextWrapping="Wrap"
+                       Margin="2,0,2,14" />
+
+            <!-- Required Components Card -->
+            <TextBlock x:Name="SectionComponentsText" Style="{StaticResource SectionLabelStyle}" />
+            <Border Style="{StaticResource CardBorderStyle}" Padding="14,6" Margin="0,0,0,14">
+                <StackPanel>
+                    <!-- Component 1: MiniOSD + .NET 10 -->
+                    <Grid Margin="0,7">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="22" Height="22" CornerRadius="11" Background="{DynamicResource AccentSoftBrush}">
+                            <Path Data="M 0,4.5 L 3.8,8.2 L 10.5,0.5"
+                                  Stroke="{DynamicResource AccentStrongBrush}"
+                                  StrokeThickness="1.9"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  Stretch="Uniform"
+                                  Width="11"
+                                  Height="9"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock x:Name="CompAppTitle" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock x:Name="CompAppSub" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,1,0,0" />
+                        </StackPanel>
+                        <Border Grid.Column="4" Background="{DynamicResource AccentSoftBrush}" BorderBrush="{DynamicResource AccentBorderBrush}" BorderThickness="1" CornerRadius="9" Padding="9,3" VerticalAlignment="Center">
+                            <TextBlock x:Name="BadgeAppText" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentStrongBrush}" />
+                        </Border>
+                    </Grid>
+
+                    <Rectangle Height="1" Fill="{DynamicResource RowSeparatorBrush}" />
+
+                    <!-- Component 2: Visual C++ -->
+                    <Grid Margin="0,7">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="22" Height="22" CornerRadius="11" Background="{DynamicResource AccentSoftBrush}">
+                            <Path Data="M 0,4.5 L 3.8,8.2 L 10.5,0.5"
+                                  Stroke="{DynamicResource AccentStrongBrush}"
+                                  StrokeThickness="1.9"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  Stretch="Uniform"
+                                  Width="11"
+                                  Height="9"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock x:Name="CompVcTitle" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock x:Name="CompVcSub" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,1,0,0" />
+                        </StackPanel>
+                        <Border Grid.Column="4" Background="{DynamicResource BgInputBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="9" Padding="9,3" VerticalAlignment="Center">
+                            <TextBlock x:Name="BadgeVcText" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        </Border>
+                    </Grid>
+
+                    <Rectangle Height="1" Fill="{DynamicResource RowSeparatorBrush}" />
+
+                    <!-- Component 3: Intel PresentMon -->
+                    <Grid Margin="0,7">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="22" Height="22" CornerRadius="11" Background="{DynamicResource AccentSoftBrush}">
+                            <Path Data="M 0,4.5 L 3.8,8.2 L 10.5,0.5"
+                                  Stroke="{DynamicResource AccentStrongBrush}"
+                                  StrokeThickness="1.9"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  Stretch="Uniform"
+                                  Width="11"
+                                  Height="9"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock x:Name="CompPmTitle" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock x:Name="CompPmSub" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,1,0,0" />
+                        </StackPanel>
+                        <Border Grid.Column="4" Background="{DynamicResource AccentSoftBrush}" BorderBrush="{DynamicResource AccentBorderBrush}" BorderThickness="1" CornerRadius="9" Padding="9,3" VerticalAlignment="Center">
+                            <TextBlock x:Name="BadgePmText" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentStrongBrush}" />
+                        </Border>
+                    </Grid>
+
+                    <Rectangle Height="1" Fill="{DynamicResource RowSeparatorBrush}" />
+
+                    <!-- Component 4: PawnIO 2.2.0 -->
+                    <Grid Margin="0,7">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="PawnIoIconBg" Width="22" Height="22" CornerRadius="11" Background="{DynamicResource AccentSoftBrush}">
+                            <Path x:Name="PawnIoIconPath"
+                                  Data="M 0,4.5 L 3.8,8.2 L 10.5,0.5"
+                                  Stroke="{DynamicResource AccentStrongBrush}"
+                                  StrokeThickness="1.9"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  Stretch="Uniform"
+                                  Width="11"
+                                  Height="9"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock x:Name="CompPawnTitle" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock x:Name="CompPawnSub" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,1,0,0" />
+                        </StackPanel>
+                        <Border x:Name="BadgePawnBorder" Grid.Column="4" Background="{DynamicResource AccentSoftBrush}" BorderBrush="{DynamicResource AccentBorderBrush}" BorderThickness="1" CornerRadius="9" Padding="9,3" VerticalAlignment="Center">
+                            <TextBlock x:Name="BadgePawnText" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentStrongBrush}" />
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Install Options Card -->
+            <TextBlock x:Name="SectionOptionsText" Style="{StaticResource SectionLabelStyle}" />
+            <Border Style="{StaticResource CardBorderStyle}" Padding="14,8">
+                <StackPanel>
+                    <CheckBox x:Name="OptDesktopCheck" Style="{StaticResource IosToggleRowStyle}" IsChecked="True" Margin="0,1" />
+                    <Rectangle Height="1" Fill="{DynamicResource RowSeparatorBrush}" Margin="0,4" />
+                    <CheckBox x:Name="OptStartMenuCheck" Style="{StaticResource IosToggleRowStyle}" IsChecked="True" Margin="0,1" />
+                    <Rectangle Height="1" Fill="{DynamicResource RowSeparatorBrush}" Margin="0,4" />
+                    <CheckBox x:Name="OptAutostartCheck" Style="{StaticResource IosToggleRowStyle}" IsChecked="False" Margin="0,1" />
+                    <Rectangle Height="1" Fill="{DynamicResource RowSeparatorBrush}" Margin="0,6,0,8" />
+
+                    <TextBlock x:Name="InstallFolderLabel"
+                               FontSize="11"
+                               FontWeight="Medium"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="2,0,0,5" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0"
+                                Background="{DynamicResource BgInputBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="9"
+                                Padding="10,0">
+                            <TextBox x:Name="InstallFolderBox"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Foreground="{DynamicResource TextPrimaryBrush}"
+                                     CaretBrush="{DynamicResource AccentBrush}"
+                                     FontSize="12"
+                                     VerticalContentAlignment="Center"
+                                     Height="30" />
+                        </Border>
+                        <Button x:Name="BrowseButton"
+                                Grid.Column="2"
+                                Style="{StaticResource SoftButtonStyle}"
+                                Padding="14,6"
+                                Click="BrowseButton_Click" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Page 2: Progress -->
+        <Border x:Name="ProgressPanel" Grid.Row="1" Style="{StaticResource CardBorderStyle}" Padding="20,22" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock x:Name="InstallingTitleText"
+                           FontSize="16"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock x:Name="InstallingSubtitleText"
+                           FontSize="12"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="0,3,0,16" />
+
+                <ProgressBar x:Name="InstallProgressBar"
+                             Style="{StaticResource SetupProgressBarStyle}"
+                             Minimum="0"
+                             Maximum="100"
+                             Value="0" />
+
+                <Grid Margin="0,8,0,14">
+                    <TextBlock x:Name="ProgressStatusText"
+                               FontSize="12"
+                               FontWeight="Medium"
+                               Foreground="{DynamicResource AccentStrongBrush}" />
+                    <TextBlock x:Name="ProgressPercentText"
+                               HorizontalAlignment="Right"
+                               FontFamily="Cascadia Mono, Consolas"
+                               FontSize="11.5"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                </Grid>
+
+                <StackPanel x:Name="StepsListPanel" Margin="2,2,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- Page 3: Done / Error -->
+        <Border x:Name="DonePanel" Grid.Row="1" Style="{StaticResource CardBorderStyle}" Padding="22,24" Visibility="Collapsed">
+            <StackPanel HorizontalAlignment="Stretch">
+                <Border x:Name="DoneIconCircle"
+                        Width="56"
+                        Height="56"
+                        CornerRadius="28"
+                        Background="{DynamicResource AccentSoftBrush}"
+                        BorderBrush="{DynamicResource AccentBorderBrush}"
+                        BorderThickness="1.5"
+                        HorizontalAlignment="Center"
+                        Margin="0,0,0,14">
+                    <Path x:Name="DoneIconPath"
+                          Data="M 0,9 L 8.5,17 L 24.5,0"
+                          Stroke="{DynamicResource AccentStrongBrush}"
+                          StrokeThickness="3.2"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round"
+                          StrokeLineJoin="Round"
+                          Stretch="Uniform"
+                          Width="25"
+                          Height="19"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center" />
+                </Border>
+
+                <TextBlock x:Name="DoneTitleText"
+                           FontSize="18"
+                           FontWeight="SemiBold"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"
+                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock x:Name="DoneSubtitleText"
+                           FontSize="12.5"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="12,5,12,14" />
+
+                <!-- Optional warning / reboot banner -->
+                <Border x:Name="DoneNoticeBorder"
+                        Background="{DynamicResource BgInputBrush}"
+                        BorderBrush="{DynamicResource WarningBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="12,9"
+                        Margin="0,0,0,14"
+                        Visibility="Collapsed">
+                    <TextBlock x:Name="DoneNoticeText"
+                               FontSize="12"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                </Border>
+
+                <Border x:Name="DoneLaunchRowBorder"
+                        Background="{DynamicResource BgInputBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="12,5"
+                        Margin="0,2,0,0">
+                    <CheckBox x:Name="LaunchAfterCheck"
+                              Style="{StaticResource IosToggleRowStyle}"
+                              IsChecked="True" />
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- Bottom Action Bar -->
+        <Grid Grid.Row="2" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="CancelButton"
+                    Grid.Column="1"
+                    Style="{StaticResource SoftButtonStyle}"
+                    MinWidth="96"
+                    Padding="16,8"
+                    Click="CancelButton_Click" />
+
+            <Button x:Name="PrimaryButton"
+                    Grid.Column="3"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    MinWidth="150"
+                    Padding="20,8"
+                    Click="PrimaryButton_Click" />
+        </Grid>
+    </Grid>
+</Window>

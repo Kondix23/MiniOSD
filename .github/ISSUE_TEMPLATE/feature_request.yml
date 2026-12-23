@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest a new feature or improvement for MiniOSD
+title: "[Feature]: "
+labels: [ "enhancement" ]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Explain what is missing or annoying right now.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Suggested solution
+      description: Keep in mind MiniOSD's goal — simple, lightweight, and easy for gamers.
+    validations:
+      required: true

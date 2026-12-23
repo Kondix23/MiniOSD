@@ -1,0 +1,34 @@
+﻿MiniOSD 1.3.0 — Szybki start / Quick Start
+=========================================
+
+[PL] Jak zainstalować (2 kliknięcia):
+1. Wypakuj ten plik ZIP (prawy przycisk -> „Wyodrębnij wszystkie...”).
+2. Uruchom MiniOSD-Setup-1.3.0.exe i kliknij „Zainstaluj MiniOSD”.
+   - Instalator działa całkowicie OFFLINE i ma już w sobie wszystko, czego potrzeba:
+     .NET 10, Intel PresentMon 2.6.1 (FPS) oraz sterownik PawnIO 2.2.0 (temperatury CPU).
+   - Na pulpicie pojawi się skrót „MiniOSD”, a program działa cicho w zasobniku (obok zegara).
+   - Jeśli instalator poprosi o restart komputera (po instalacji PawnIO), zrób go,
+     aby temperatura CPU była widoczna od pierwszego uruchomienia.
+3. Pierwsze uruchomienie:
+   - Zaakceptuj okno UAC (uprawnienia administratora są potrzebne do temperatur i FPS).
+   - Jeśli Windows SmartScreen wyświetli niebieski komunikat „System Windows ochronił
+     ten komputer” (brak płatnego certyfikatu), kliknij „Więcej informacji” -> „Uruchom mimo to”.
+   - W ustawieniach możesz przeciągać metryki, zmieniać ich kolory, czcionkę, tło,
+     odświeżanie (100–2000 ms), język (17 języków) oraz motyw jasny/ciemny (słońce/księżyc).
+   - Kliknij „Odblokuj pozycję”, aby przesunąć nakładkę w dowolne miejsce ekranu!
+
+[EN] How to install (2 clicks):
+1. Extract this ZIP archive (right-click -> "Extract All...").
+2. Run MiniOSD-Setup-1.3.0.exe and click "Install MiniOSD".
+   - Completely offline all-in-one installer: bundles .NET 10, Intel PresentMon 2.6.1 (FPS),
+     and PawnIO 2.2.0 (CPU temperatures).
+   - Creates a Desktop shortcut and runs quietly in the system tray.
+   - If Windows asks to reboot after installing PawnIO, restart once so CPU temps appear.
+3. First launch:
+   - Accept the UAC prompt (admin rights are required for sensors and FPS capture).
+   - If SmartScreen warns ("Windows protected your PC"), click "More info" -> "Run anyway".
+   - Drag metrics to reorder, customize colors, font size, background, refresh rate,
+     language (17 languages), and Light/Dark/System theme.
+   - Click "Unlock position" to drag the overlay anywhere on screen!
+
+Wymagania / Requirements: Windows 10 (1903+) / Windows 11 (64-bit)

@@ -1,0 +1,58 @@
+name: Bug report
+description: Report a problem with MiniOSD
+title: "[Bug]: "
+labels: [ "bug" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please include as much detail as possible so we can reproduce it.
+  - type: input
+    id: miniosd-version
+    attributes:
+      label: MiniOSD version
+      placeholder: "e.g. 1.3.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: install-type
+    attributes:
+      label: Package used
+      options:
+        - "Installer (MiniOSD-Setup-*.exe)"
+        - "Portable ZIP"
+        - "Built from source"
+    validations:
+      required: true
+  - type: dropdown
+    id: pawnio
+    attributes:
+      label: Is PawnIO installed?
+      options:
+        - "Yes"
+        - "No"
+        - "Not sure"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Windows version, CPU, and GPU
+      placeholder: "e.g. Windows 11 24H2, Ryzen 7 7800X3D, RTX 4070"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and any game/app where it occurs.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Launch MiniOSD
+        2. Open ...
+        3. See error ...

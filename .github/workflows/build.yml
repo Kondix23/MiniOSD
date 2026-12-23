@@ -1,0 +1,89 @@
+name: Build and Release MiniOSD
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore dependencies
+        shell: pwsh
+        run: |
+          dotnet restore
+          dotnet restore -r win-x64
+
+      - name: Build Debug and Release
+        shell: pwsh
+        run: |
+          dotnet build --no-restore -c Debug
+          dotnet build --no-restore -c Release
+
+      - name: Check for stray hardcoded Polish strings
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem "Views" -Recurse -File) + @(Get-ChildItem "Services" -File)
+          $hits = $files | Select-String -Pattern "[ąęćłńóśźżĄĘĆŁŃÓŚŹŻ]"
+          if ($hits) {
+            $hits | Format-Table Path, LineNumber, Line -AutoSize
+            throw "Found unexpected hardcoded Polish diacritics outside Services/Localization."
+          }
+
+      - name: Download and verify external binaries (PresentMon 2.6.1 & PawnIO 2.2.0)
+        shell: pwsh
+        run: .\Installer\Get-Dependencies.ps1
+
+      - name: Build custom installer, ZIPs, and SHA256SUMS
+        shell: pwsh
+        run: .\Installer\build_release.ps1 -SkipDownload
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: MiniOSD-win-x64
+          path: |
+            dist/MiniOSD-Setup-*.exe
+            dist/MiniOSD-*-win-x64.zip
+            dist/MiniOSD-*-win-x64-portable.zip
+            dist/SHA256SUMS-*.txt
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download built artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: MiniOSD-win-x64
+          path: dist
+
+      - name: Publish GitHub Release on tag push
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/MiniOSD-Setup-*.exe
+            dist/MiniOSD-*-win-x64.zip
+            dist/MiniOSD-*-win-x64-portable.zip
+            dist/SHA256SUMS-*.txt

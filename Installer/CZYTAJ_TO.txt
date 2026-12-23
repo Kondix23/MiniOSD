@@ -1,0 +1,79 @@
+﻿MiniOSD 1.3.0 — lekka nakładka wydajnościowa dla Windows 10 / 11 (64-bit)
+===========================================================================
+
+[PL] Jak zacząć:
+1. Uruchom MiniOSD (ze skrótu na pulpicie lub z menu Start).
+2. Zaakceptuj okno UAC (uprawnienia administratora są potrzebne do odczytu
+   temperatur CPU, GPU Hotspot oraz licznika FPS z Intel PresentMon).
+3. Aplikacja działa w tle z ikoną w zasobniku systemowym (obok zegara).
+
+Najważniejsze funkcje:
+- Bez MSI Afterburner i RTSS — wszystko działa od razu po instalacji.
+- Nakładka jest domyślnie przezroczysta (click-through, nie blokuje klikania w grę).
+- Przeciągaj metryki na liście w ustawieniach (uchwyt po lewej), aby zmienić kolejność.
+- Kliknij kółko koloru obok metryki, aby wybrać własny kolor w selektorze.
+- Kliknij „Odblokuj pozycję”, aby przesunąć nakładkę w dowolne miejsce ekranu
+  (nie tylko w czterech rogach!). PPM na nakładce, Esc lub Enter blokuje ją z powrotem.
+- Możesz zmienić rozmiar czcionki, krycie i kolor tła, format RAM oraz czas odświeżania
+  (od 100 ms do 2000 ms).
+- 17 języków z automatycznym wykrywaniem języka Windows (zmiana na żywo).
+- Jasny i ciemny motyw okna ustawień (domyślnie dopasowany do Windows; szybki
+  przełącznik słońce / księżyc obok czasu odświeżania, PPM = motyw systemowy).
+- W sekcji System możesz włączyć autostart z Windows oraz uruchamianie w zasobniku.
+
+Wszystkie składniki zawarte w instalatorze (działa całkowicie offline!):
+- .NET 10 Desktop Runtime: wbudowane w MiniOSD.exe (nie wymaga osobnej instalacji).
+- Visual C++ Redistributable: niewymagane.
+- Intel PresentMon 2.6.1 (podpisany przez Intel): dołączony obok MiniOSD.exe.
+- PawnIO 2.2.0 (podpisany przez namazso, do temperatur CPU na Windows 10 1903+ / 11):
+  wbudowany w instalator MiniOSD-Setup i instalowany automatycznie w tle,
+  jeśli jeszcze go nie ma w systemie (może poprosić o restart komputera).
+  Uwaga: odinstalowanie MiniOSD nie usuwa PawnIO, ponieważ jest to wspólny
+  sterownik systemowy (możesz go usunąć w Ustawienia -> Aplikacje).
+  Wersja portable ZIP nie zawiera PawnIO_setup.exe — jeśli temperatura CPU
+  pokaże N/A, użyj przycisku „Pobierz PawnIO” lub zainstaluj go z https://pawnio.eu/.
+
+Uwaga — Windows SmartScreen:
+- Aplikacja jest darmowa / open-source i nie ma płatnego certyfikatu podpisu.
+  Jeśli pojawi się niebieski ekran „System Windows ochronił ten komputer”,
+  kliknij „Więcej informacji” -> „Uruchom mimo to”.
+
+Licencje komponentów zewnętrznych znajdziesz w pliku THIRD-PARTY-NOTICES.md
+oraz w podfolderze licenses\.
+
+
+===========================================================================
+[EN] Quick Start:
+1. Launch MiniOSD (from the Desktop shortcut or Start Menu).
+2. Accept the UAC prompt (administrator rights are required for CPU temperatures,
+   GPU Hotspot, and Intel PresentMon ETW FPS capture).
+3. MiniOSD runs in the background with a system tray icon next to the clock.
+
+Key Highlights:
+- No MSI Afterburner or RTSS required — ready right after installing.
+- Transparent-first, click-through overlay (never blocks mouse clicks in games).
+- Drag metrics by the left handle in Settings to reorder them.
+- Click the color swatch next to any metric to customize its color.
+- Click "Unlock position" to drag the overlay ANYWHERE on screen (not just 4 corners).
+  Right-click the overlay, press Esc, or press Enter to lock it again.
+- Adjust font size, background opacity/color, RAM display format, and refresh interval
+  (100 ms to 2000 ms).
+- 17 languages with automatic Windows language detection (switches live).
+
+All Components Included in the Installer (works fully offline!):
+- .NET 10 Desktop Runtime: embedded inside MiniOSD.exe (no separate install needed).
+- Visual C++ Redistributable: not required.
+- Intel PresentMon 2.6.1 (Intel-signed): placed next to MiniOSD.exe.
+- PawnIO 2.2.0 (namazso-signed, for CPU temperatures on Windows 10 1903+ / 11):
+  bundled inside MiniOSD-Setup and installed silently if not already present
+  (may request a reboot when exit code 3010 is returned).
+  Note: uninstalling MiniOSD keeps PawnIO as a shared system driver (you can
+  remove it in Windows Settings -> Installed apps).
+  The portable ZIP does not bundle PawnIO_setup.exe — if CPU temp shows N/A,
+  click "Get PawnIO" or install it from https://pawnio.eu/.
+
+Note — Windows SmartScreen:
+- MiniOSD is free and open-source without a paid code-signing certificate.
+  If SmartScreen displays "Windows protected your PC", click "More info" -> "Run anyway".
+
+Third-party licenses are listed in THIRD-PARTY-NOTICES.md and the licenses\ folder.
