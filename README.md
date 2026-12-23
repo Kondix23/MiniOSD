@@ -18,6 +18,30 @@
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/overlay-preview.png" alt="MiniOSD transparent and translucent overlay preview" width="720" />
+</p>
+
+<table>
+  <tr>
+    <td align="center"><strong>Dark Theme (follows Windows)</strong></td>
+    <td align="center"><strong>Light Theme (Sun / Moon toggle)</strong></td>
+  </tr>
+  <tr>
+    <td><img src="docs/settings-dark.png" alt="MiniOSD Settings window in Dark theme" width="460" /></td>
+    <td><img src="docs/settings-light.png" alt="MiniOSD Settings window in Light theme" width="460" /></td>
+  </tr>
+</table>
+
+<p align="center">
+  <strong>Custom-Branded Offline Installer</strong><br />
+  <img src="docs/installer-dark.png" alt="MiniOSD custom offline installer" width="520" />
+</p>
+
+---
+
 ## Why MiniOSD?
 
 Every gamer knows the struggle of helping friends set up MSI Afterburner + RivaTuner Statistics Server just to see FPS and CPU/GPU temperatures — digging through dozens of checkboxes, fighting hidden OSD toggles, and getting stuck with **only four screen corners**.

@@ -18,6 +18,30 @@
 
 ---
 
+## Zrzuty ekranu
+
+<p align="center">
+  <img src="docs/overlay-preview.png" alt="Podgląd przezroczystej i półprzezroczystej nakładki MiniOSD" width="720" />
+</p>
+
+<table>
+  <tr>
+    <td align="center"><strong>Motyw ciemny (domyślnie jak Windows)</strong></td>
+    <td align="center"><strong>Motyw jasny (przełącznik słońce / księżyc)</strong></td>
+  </tr>
+  <tr>
+    <td><img src="docs/settings-dark.png" alt="Okno ustawień MiniOSD — motyw ciemny" width="460" /></td>
+    <td><img src="docs/settings-light.png" alt="Okno ustawień MiniOSD — motyw jasny" width="460" /></td>
+  </tr>
+</table>
+
+<p align="center">
+  <strong>Dedykowany instalator offline</strong><br />
+  <img src="docs/installer-dark.png" alt="Dedykowany instalator offline MiniOSD" width="520" />
+</p>
+
+---
+
 ## Dlaczego powstało MiniOSD?
 
 Każdy gracz zna ten scenariusz: znajomi chcą tylko widzieć FPS i temperatury podczas gry, a kończy się na instalacji MSI Afterburner + RivaTuner Statistics Server, klikaniu po dziesiątkach zakładek i walce z opcjami OSD — a na końcu i tak dane lądują tylko **w jednym z czterech rogów ekranu**.
